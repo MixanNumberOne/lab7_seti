@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "attempt_id": "1c417618-d4e6-4992-b032-ab934fa09d85",
+      "timestamp": "2026-05-10T21:15:28.780568",
+      "user_ip": "192.168.0.11",
+      "score": 2,
+      "total": 10,
+      "percent": 20,
+      "details": [
+        {
+          "question_id": 1,
+          "question_text": "What does HTML stand for?",
+          "user_answer": "Hypertext Markup Language",
+          "correct_answer": "Hypertext Markup Language",
+          "is_correct": true
+        },
+        {
+          "question_id": 2,
+          "question_text": "Which tag is used for the largest heading?",
+          "user_answer": "h6",
+          "correct_answer": "h1",
+          "is_correct": false
+        },
+        {
+          "question_id": 3,
+          "question_text": "Which attribute is used to provide a unique name for an HTML element?",
+          "user_answer": "class",
+          "correct_answer": "id",
+          "is_correct": false
+        },
+        {
+          "question_id": 4,
+          "question_text": "What tag is used to create a hyperlink?",
+          "user_answer": "asdasd",
+          "correct_answer": "a",
+          "is_correct": false
+        },
+        {
+          "question_id": 5,
+          "question_text": "What attribute specifies the URL in an <a> tag?",
+          "user_answer": "asdasd",
+          "correct_answer": "href",
+          "is_correct": false
+        },
+        {
+          "question_id": 6,
+          "question_text": "Which tag is used to define an unordered list?",
+          "user_answer": "ol",
+          "correct_answer": "ul",
+          "is_correct": false
+        },
+        {
+          "question_id": 7,
+          "question_text": "What is the correct HTML element for inserting a line break?",
+          "user_answer": "asdasd",
+          "correct_answer": "br",
+          "is_correct": false
+        },
+        {
+          "question_id": 8,
+          "question_text": "Which tag is used to define a table row?",
+          "user_answer": "tr",
+          "correct_answer": "tr",
+          "is_correct": true
+        },
+        {
+          "question_id": 9,
+          "question_text": "What attribute is used to specify an alternate text for an image?",
+          "user_answer": "asdasdasd",
+          "correct_answer": "alt",
+          "is_correct": false
+        },
+        {
+          "question_id": 10,
+          "question_text": "Which tag is used to embed JavaScript?",
+          "user_answer": "javascript",
+          "correct_answer": "script",
+          "is_correct": false
+        }
+      ]
+    },
+    {
+      "attempt_id": "d90ce658-00dd-4eb9-8450-5c6e8819a0c6",
+      "timestamp": "2026-05-10T21:24:55.934963",
+      "user_ip": "192.168.0.11",
+      "score": 0,
+      "total": 10,
+      "percent": 0,
+      "details": [
+        {
+          "question_id": 1,
+          "question_text": "What does HTML stand for?",
+          "user_answer": "Hyper Transfer Markup Language",
+          "correct_answer": "Hypertext Markup Language",
+          "is_correct": false
+        },
+        {
+          "question_id": 2,
+          "question_text": "Which tag is used for the largest heading?",
+          "user_answer": "header",
+          "correct_answer": "h1",
+          "is_correct": false
+        },
+        {
+          "question_id": 3,
+          "question_text": "Which attribute is used to provide a unique name for an HTML element?",
+          "user_answer": "name",
+          "correct_answer": "id",
+          "is_correct": false
+        },
+        {
+          "question_id": 4,
+          "question_text": "What tag is used to create a hyperlink?",
+          "user_answer": "asdas",
+          "correct_answer": "a",
+          "is_correct": false
+        },
+        {
+          "question_id": 5,
+          "question_text": "What attribute specifies the URL in an <a> tag?",
+          "user_answer": "asda",
+          "correct_answer": "href",
+          "is_correct": false
+        },
+        {
+          "question_id": 6,
+          "question_text": "Which tag is used to define an unordered list?",
+          "user_answer": "ol",
+          "correct_answer": "ul",
+          "is_correct": false
+        },
+        {
+          "question_id": 7,
+          "question_text": "What is the correct HTML element for inserting a line break?",
+          "user_answer": "asdasda",
+          "correct_answer": "br",
+          "is_correct": false
+        },
+        {
+          "question_id": 8,
+          "question_text": "Which tag is used to define a table row?",
+          "user_answer": "td",
+          "correct_answer": "tr",
+          "is_correct": false
+        },
+        {
+          "question_id": 9,
+          "question_text": "What attribute is used to specify an alternate text for an image?",
+          "user_answer": "asdasd",
+          "correct_answer": "alt",
+          "is_correct": false
+        },
+        {
+          "question_id": 10,
+          "question_text": "Which tag is used to embed JavaScript?",
+          "user_answer": "js",
+          "correct_answer": "script",
+          "is_correct": false
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "total_attempts": 2,
+    "average_score": 10.0
+  }
+}

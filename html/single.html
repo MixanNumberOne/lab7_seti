@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Quiz - Single Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            gap: 2rem;
+        }
+        .quiz-section {
+            flex: 1;
+            min-width: 500px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .results-section {
+            flex: 1;
+            min-width: 500px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #4a6fa5;
+            padding-bottom: 0.5rem;
+        }
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .question:last-of-type {
+            border-bottom: none;
+        }
+        .question-type {
+            display: inline-block;
+            background-color: #e8f4fc;
+            color: #2c3e50;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        label {
+            display: block;
+            margin: 0.5rem 0;
+            font-weight: bold;
+        }
+        select, input[type="text"] {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #4a6fa5;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4a6fa5;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+        .score-cell {
+            font-weight: bold;
+        }
+        .score-high { color: #28a745; }
+        .score-medium { color: #ffc107; }
+        .score-low { color: #dc3545; }
+        .view-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .view-btn:hover {
+            background-color: #5a6268;
+        }
+        .realtime-badge {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        #connection-status {
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .connected { background-color: #d4edda; color: #155724; }
+        .disconnected { background-color: #f8d7da; color: #721c24; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        .modal-header h3 {
+            margin: 0;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .detail-row {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .detail-row.correct { background-color: #d4edda; }
+        .detail-row.incorrect { background-color: #f8d7da; }
+        .detail-question { flex: 100%; font-weight: bold; margin-bottom: 0.5rem; }
+        .detail-answer { flex: 1; }
+        .detail-correct { flex: 1; }
+        .detail-status { flex: 0 0 100px; text-align: center; font-weight: bold; }
+        .detail-status.correct { color: #28a745; }
+        .detail-status.incorrect { color: #dc3545; }
+
+        @media (max-width: 1100px) {
+            .container {
+                flex-direction: column;
+            }
+            .quiz-section, .results-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>HTML Quiz - Single Page</h1>
+        <p>Test your knowledge and see results in real‑time <span class="realtime-badge">LIVE</span></p>
+    </div>
+
+    <div class="container">
+        <!-- Left column: Quiz -->
+        <section class="quiz-section">
+            <h2>Quiz</h2>
+            <p>Answer all 10 questions about HTML tags and attributes.</p>
+            
+            <form action="/submit" method="post" id="quiz-form">
+                {% for q in questions %}
+                <div class="question">
+                    <span class="question-type">{{ q.type|title }}</span>
+                    <h3>Question {{ q.id }}: {{ q.text|safe }}</h3>
+                    
+                    {% if q.type == 'dropdown' %}
+                    <label for="q{{ q.id }}">Select your answer:</label>
+                    <select id="q{{ q.id }}" name="{{ q.id }}" required>
+                        <option value="" disabled selected>-- Choose an option --</option>
+                        {% for opt in q.options %}
+                        <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                    {% else %}
+                    <label for="q{{ q.id }}">Your answer:</label>
+                    <input type="text" id="q{{ q.id }}" name="{{ q.id }}" placeholder="Type your answer here..." required>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+            </form>
+        </section>
+
+        <!-- Right column: Results -->
+        <section class="results-section" id="results">
+            <h2>Live Results</h2>
+            <div id="connection-status" class="connected">Connected to live updates</div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Attempts</h3>
+                    <div class="stat-value" id="total-attempts">{{ stats.total_attempts }}</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <div class="stat-value" id="average-score">{{ stats.average_score }}%</div>
+                </div>
+            </div>
+            
+            <table id="attempts-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Time</th>
+                        <th>IP</th>
+                        <th>Score</th>
+                        <th>Correct</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts|reverse %}
+                    <tr data-attempt-id="{{ attempt.attempt_id }}">
+                        <td>{{ loop.index }}</td>
+                        <td>{{ attempt.timestamp[:19].replace('T', ' ') }}</td>
+                        <td>{{ attempt.user_ip }}</td>
+                        <td class="score-cell 
+                            {% if attempt.percent >= 80 %}score-high
+                            {% elif attempt.percent >= 50 %}score-medium
+                            {% else %}score-low
+                            {% endif %}">
+                            {{ attempt.percent }}%
+                        </td>
+                        <td>{{ attempt.score }}/{{ attempt.total }}</td>
+                        <td><button class="view-btn" onclick="showDetails('{{ attempt.attempt_id }}')">View</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            {% if attempts|length == 0 %}
+            <p style="text-align: center; font-style: italic; margin: 2rem;">No attempts yet. Be the first to take the quiz!</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <!-- Modal for detailed answers -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detailed Answers</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Filled by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real‑time updates via Server‑Sent Events
+        const eventSource = new EventSource('/stream');
+        const connectionStatus = document.getElementById('connection-status');
+        const totalAttemptsEl = document.getElementById('total-attempts');
+        const averageScoreEl = document.getElementById('average-score');
+        const attemptsTable = document.getElementById('attempts-table').getElementsByTagName('tbody')[0];
+        
+        eventSource.onopen = () => {
+            connectionStatus.textContent = 'Connected to live updates';
+            connectionStatus.className = 'connected';
+        };
+        
+        eventSource.onerror = () => {
+            connectionStatus.textContent = 'Disconnected – using fallback updates';
+            connectionStatus.className = 'disconnected';
+        };
+        
+        eventSource.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                if (data.type === 'new_attempt') {
+                    addAttemptRow(data.attempt);
+                    updateStats(data.attempt);
+                }
+            } catch (e) {
+                console.log('Non‑JSON event:', event.data);
+            }
+        };
+        
+        function addAttemptRow(attempt) {
+            const row = attemptsTable.insertRow(0);
+            const scoreClass = attempt.percent >= 80 ? 'score-high' :
+                              attempt.percent >= 50 ? 'score-medium' : 'score-low';
+            
+            row.innerHTML = `
+                <td>${attemptsTable.rows.length + 1}</td>
+                <td>${attempt.timestamp.slice(0, 19).replace('T', ' ')}</td>
+                <td>${attempt.user_ip}</td>
+                <td class="score-cell ${scoreClass}">${attempt.percent}%</td>
+                <td>${attempt.score}/${attempt.total}</td>
+                <td><button class="view-btn" onclick="showDetails('${attempt.attempt_id}')">View</button></td>
+            `;
+            row.setAttribute('data-attempt-id', attempt.attempt_id);
+        }
+        
+        function updateStats(attempt) {
+            // Update total attempts
+            const total = parseInt(totalAttemptsEl.textContent) + 1;
+            totalAttemptsEl.textContent = total;
+            
+            // Update average score (simplified – we could fetch from server)
+            const currentAvg = parseFloat(averageScoreEl.textContent);
+            const newAvg = ((currentAvg * (total - 1)) + attempt.percent) / total;
+            averageScoreEl.textContent = newAvg.toFixed(1) + '%';
+        }
+        
+        // Modal functions
+        function showDetails(attemptId) {
+            fetch(`/api/attempt/${attemptId}`)
+                .then(res => res.json())
+                .then(attempt => {
+                    const modalBody = document.getElementById('modal-body');
+                    let html = `<p><strong>Attempt ID:</strong> ${attempt.attempt_id}</p>`;
+                    html += `<p><strong>Timestamp:</strong> ${attempt.timestamp}</p>`;
+                    html += `<p><strong>IP:</strong> ${attempt.user_ip}</p>`;
+                    html += `<p><strong>Score:</strong> ${attempt.score}/${attempt.total} (${attempt.percent}%)</p>`;
+                    html += `<h4>Question‑by‑question breakdown:</h4>`;
+                    
+                    attempt.details.forEach(d => {
+                        const rowClass = d.is_correct ? 'correct' : 'incorrect';
+                        html += `
+                        <div class="detail-row ${rowClass}">
+                            <div class="detail-question">${d.question_text}</div>
+                            <div class="detail-answer"><strong>Your answer:</strong> ${d.user_answer || '(empty)'}</div>
+                            <div class="detail-correct"><strong>Correct answer:</strong> ${d.correct_answer}</div>
+                            <div class="detail-status ${rowClass}">${d.is_correct ? '✓ Correct' : '✗ Incorrect'}</div>
+                        </div>`;
+                    });
+                    
+                    modalBody.innerHTML = html;
+                    document.getElementById('details-modal').style.display = 'block';
+                })
+                .catch(err => {
+                    alert('Failed to load details.');
+                    console.error(err);
+                });
+        }
+        
+        function closeModal() {
+            document.getElementById('details-modal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = (event) => {
+            const modal = document.getElementById('details-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Fallback polling every 30 seconds in case SSE fails
+        setInterval(() => {
+            fetch('/api/attempts')
+                .then(res => res.json())
+                .then(data => {
+                    totalAttemptsEl.textContent = data.statistics.total_attempts;
+                    averageScoreEl.textContent = data.statistics.average_score.toFixed(1) + '%';
+                });
+        }, 30000);
+    </script>
+</body>
+</html>

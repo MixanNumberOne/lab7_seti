@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "type": "dropdown",
+    "text": "What does HTML stand for?",
+    "options": ["Hypertext Markup Language", "Hyper Transfer Markup Language", "High Tech Modern Language", "Hyperlinks and Text Markup Language"],
+    "correct_answer": "Hypertext Markup Language",
+    "points": 1
+  },
+  {
+    "id": 2,
+    "type": "dropdown",
+    "text": "Which tag is used for the largest heading?",
+    "options": ["h1", "h6", "header", "head"],
+    "correct_answer": "h1",
+    "points": 1
+  },
+  {
+    "id": 3,
+    "type": "dropdown",
+    "text": "Which attribute is used to provide a unique name for an HTML element?",
+    "options": ["id", "class", "name", "type"],
+    "correct_answer": "id",
+    "points": 1
+  },
+  {
+    "id": 4,
+    "type": "open",
+    "text": "What tag is used to create a hyperlink?",
+    "correct_answer": "a",
+    "points": 1
+  },
+  {
+    "id": 5,
+    "type": "open",
+    "text": "What attribute specifies the URL in an <a> tag?",
+    "correct_answer": "href",
+    "points": 1
+  },
+  {
+    "id": 6,
+    "type": "dropdown",
+    "text": "Which tag is used to define an unordered list?",
+    "options": ["ul", "ol", "li", "list"],
+    "correct_answer": "ul",
+    "points": 1
+  },
+  {
+    "id": 7,
+    "type": "open",
+    "text": "What is the correct HTML element for inserting a line break?",
+    "correct_answer": "br",
+    "points": 1
+  },
+  {
+    "id": 8,
+    "type": "dropdown",
+    "text": "Which tag is used to define a table row?",
+    "options": ["tr", "td", "th", "table"],
+    "correct_answer": "tr",
+    "points": 1
+  },
+  {
+    "id": 9,
+    "type": "open",
+    "text": "What attribute is used to specify an alternate text for an image?",
+    "correct_answer": "alt",
+    "points": 1
+  },
+  {
+    "id": 10,
+    "type": "dropdown",
+    "text": "Which tag is used to embed JavaScript?",
+    "options": ["script", "js", "javascript", "code"],
+    "correct_answer": "script",
+    "points": 1
+  }
+]
